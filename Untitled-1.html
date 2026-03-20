@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Дашин сайт | Современная галерея</title>
+    <!-- Google Fonts для современной типографики -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (бесплатные иконки) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(145deg, #fff5f8 0%, #ffe4ed 100%);
+            color: #4a2b34;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* Кастомный скролл в розовых тонах */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #ffe0e8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f7a8c4;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f582a8;
+        }
+
+        /* Контейнеры */
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Шапка с эффектом стекла */
+        .glass-nav {
+            background: rgba(255, 245, 248, 0.75);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 200, 215, 0.6);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 18px 0;
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #e85d9e, #ff9bbe);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            background: none;
+            color: #f26b9e;
+            font-size: 2rem;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #b34e71;
+            transition: 0.25s ease;
+            font-size: 1rem;
+            letter-spacing: -0.2px;
+        }
+
+        .nav-links a:hover {
+            color: #e8437a;
+            transform: translateY(-2px);
+        }
+
+        /* Герой-секция */
+        .hero {
+            text-align: center;
+            padding: 70px 20px 60px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            background: linear-gradient(125deg, #dd4b7c, #ff8eb5);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #b85578;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+        }
+
+        .hero i {
+            color: #f28ab0;
+            margin: 0 6px;
+        }
+
+        /* Секция галереи */
+        .gallery-section {
+            padding: 30px 0 80px;
+        }
+
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ba5a7c;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background: linear-gradient(90deg, #ff96bb, #ffc0d4);
+            border-radius: 4px;
+        }
+
+        /* Сетка галереи - современные окошки (карточки) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 35px;
+            margin-top: 20px;
+        }
+
+        /* Современное окошко (карточка) с эффектом glassmorphism + неоновая розовая рамка */
+        .gallery-card {
+            background: rgba(255, 250, 252, 0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 20px 35px -12px rgba(231, 84, 128, 0.2);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            border: 1px solid rgba(255, 200, 215, 0.7);
+            cursor: pointer;
+            transform: translateY(0);
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 30px 40px -15px rgba(224, 88, 130, 0.35);
+            border-color: #ffb7cd;
+        }
+
+        .card-img-wrapper {
+            position: relative;
+            width: 100%;
+            padding-top: 100%; /* Квадратное окошко, но изображение будет cover, современно */
+            overflow: hidden;
+            background: #ffeef2;
+        }
+
+        .card-img-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-card:hover .card-img-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .card-info {
+            padding: 20px 20px 24px;
+            text-align: center;
+        }
+
+        .card-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #cc6187;
+            margin-bottom: 6px;
+        }
+
+        .card-info p {
+            font-size: 0.85rem;
+            color: #bf7f99;
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        /* Модальное окно (лайтбокс) - ультрасовременное */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(45, 25, 32, 0.85);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-content {
+            max-width: 85vw;
+            max-height: 85vh;
+            background: rgba(255, 245, 248, 0.95);
+            border-radius: 48px;
+            padding: 20px;
+            box-shadow: 0 40px 60px rgba(0, 0, 0, 0.2), 0 0 0 2px #ffb7cd inset, 0 0 0 4px rgba(255, 210, 225, 0.5) inset;
+            animation: modalFadeIn 0.3s ease;
+            cursor: default;
+            position: relative;
+        }
+
+        @keyframes modalFadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .modal-img {
+            border-radius: 32px;
+            max-width: 100%;
+            max-height: 70vh;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .modal-caption {
+            text-align: center;
+            margin-top: 18px;
+            font-weight: 500;
+            color: #b44b70;
+            font-size: 1.2rem;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 18px;
+            right: 28px;
+            font-size: 2.2rem;
+            font-weight: 300;
+            color: #f28ab0;
+            cursor: pointer;
+            transition: 0.2s;
+            background: rgba(255, 240, 245, 0.6);
+            width: 44px;
+            height: 44px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+
+        .close-modal:hover {
+            color: #e8437a;
+            transform: scale(1.08);
+            background: rgba(255, 220, 235, 0.9);
+        }
+
+        /* Футер */
+        footer {
+            background: #ffeef3;
+            padding: 30px 20px;
+            text-align: center;
+            border-top: 1px solid #ffcfdf;
+            margin-top: 40px;
+        }
+
+        .footer-content p {
+            color: #bc6f8c;
+            font-weight: 400;
+        }
+
+        .heart {
+            color: #f4578b;
+            animation: pulse 1.6s infinite;
+            display: inline-block;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.18); }
+            100% { transform: scale(1); }
+        }
+
+        /* Адаптив */
+        @media (max-width: 760px) {
+            .container {
+                padding: 0 20px;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .nav-wrapper {
+                flex-direction: column;
+                gap: 12px;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 24px;
+            }
+            .modal-content {
+                max-width: 92vw;
+                padding: 16px;
+            }
+        }
+
+        /* кнопка вверх */
+        .scroll-top {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            background: #f59ebe;
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            box-shadow: 0 6px 14px rgba(224, 88, 130, 0.4);
+            z-index: 99;
+            border: none;
+            font-size: 1.4rem;
+        }
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .scroll-top:hover {
+            background: #e8437a;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Стеклянная навигация -->
+<div class="glass-nav">
+    <div class="container nav-wrapper">
+        <div class="logo">
+            <i class="fas fa-heart"></i> 
+            <span>Дашин сайт</span>
+        </div>
+        <div class="nav-links">
+            <a href="#home"><i class="fas fa-home"></i> Главная</a>
+            <a href="#gallery"><i class="fas fa-images"></i> Галерея</a>
+            <a href="#"><i class="fas fa-camera"></i> Моменты</a>
+        </div>
+    </div>
+</div>
+
+<main>
+    <!-- Герой -->
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>🌸 Даша & её мир 🌸</h1>
+            <p>Современная галерея в розовых тонах. Нажми на любое фото, чтобы открыть в ультрасовременном окошке — почувствуй вайб нежности и стиля.</p>
+            <p style="margin-top: 20px;"><i class="fas fa-arrow-down"></i> листай вниз <i class="fas fa-arrow-down"></i></p>
+        </div>
+    </section>
+
+    <!-- Секция галереи -->
+    <section id="gallery" class="gallery-section">
+        <div class="container">
+            <div class="section-title">✨ дашины фотографии ✨</div>
+            <div class="gallery-grid" id="galleryGrid"></div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-content">
+        <p>сделано с <span class="heart"><i class="fas fa-heart"></i></span> для Даши</p>
+        <p style="font-size: 0.8rem; margin-top: 8px;">© 2026 — красивая Даша</p>
+    </div>
+</footer>
+
+<!-- Кнопка наверх -->
+<div class="scroll-top" id="scrollTopBtn">
+    <i class="fas fa-chevron-up"></i>
+</div>
+
+<!-- Модальное окно лайтбокс -->
+<div id="imageModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <img class="modal-img" id="modalImage" src="" alt="Увеличенное фото">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    // ДАННЫЕ ГАЛЕРЕИ: 8 уникальных, очень красивых "фотографий Даши"
+    // Используем современные стоковые изображения с Unsplash в розовой/нежной тематике,
+    // чтобы подчеркнуть стиль. Все изображения имеют атмосферу, подходящую для "Даши".
+    // Это высококачественные, эстетичные фото (портреты, девушки, розовые оттенки, цветы, уют)
+    // --------------------------------------------------------------
+    const galleryData = [
+    {
+        id: 1,
+        title: "Даша и Аляска",
+        description: "мяу",
+        imageUrl: "photo1.jpg",
+        thumbUrl: "photo1.jpg"
+    },
+    {
+        id: 2,
+        title: "Даша и цветы",
+        description: "от Артема",
+        imageUrl: "photo2.jpg",
+        thumbUrl: "photo2.jpg"
+    },
+    {
+        id: 3,
+        title: "Даша неформал",
+        description: "нетакуся",
+        imageUrl: "photo3.jpg",
+        thumbUrl: "photo3.jpg"
+    },
+    {
+        id: 4,
+        title: "Даша в зеркале",
+        description: "дома",
+        imageUrl: "photo4.jpg",
+        thumbUrl: "photo4.jpg"
+    },
+    {
+        id: 5,
+        title: "Дашин прайм",
+        description: "розовые волосы",
+        imageUrl: "photo5.jpg",
+        thumbUrl: "photo5.jpg"
+    },
+    {
+        id: 6,
+        title: "Даша с розами",
+        description: "41 от Артема",
+        imageUrl: "photo6.jpg",
+        thumbUrl: "photo6.jpg"
+    },
+    {
+        id: 7,
+        title: "Просто Даша",
+        description: "хз",
+        imageUrl: "photo7.jpg",
+        thumbUrl: "photo7.jpg"
+    },
+    {
+        id: 8,
+        title: "Даша и Артем",
+        description: "класс",
+        imageUrl: "photo8.jpg",
+        thumbUrl: "photo8.jpg"
+    }
+];
+
+    // Элементы DOM
+    const galleryGrid = document.getElementById('galleryGrid');
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+    const modalCaption = document.getElementById('modalCaption');
+    const closeModalBtn = document.querySelector('.close-modal');
+    const scrollTopBtn = document.getElementById('scrollTopBtn');
+
+    // Рендер галереи (современные окошки)
+    function renderGallery() {
+        galleryGrid.innerHTML = '';
+        galleryData.forEach(photo => {
+            const card = document.createElement('div');
+            card.classList.add('gallery-card');
+            // data атрибуты для модалки
+            card.setAttribute('data-full', photo.imageUrl);
+            card.setAttribute('data-title', photo.title);
+            card.setAttribute('data-desc', photo.description);
+            
+            // Внутренняя структура
+            card.innerHTML = `
+                <div class="card-img-wrapper">
+                    <img loading="lazy" src="${photo.thumbUrl}" alt="${photo.title}">
+                </div>
+                <div class="card-info">
+                    <h3>${photo.title}</h3>
+                    <p><i class="fas fa-camera-retro"></i> ${photo.description}</p>
+                </div>
+            `;
+            // Открытие модалки по клику на карточку
+            card.addEventListener('click', (e) => {
+                // не даём всплыть, если клик по иконкам внутри
+                e.stopPropagation();
+                openModal(photo.imageUrl, `${photo.title} — ${photo.description}`);
+            });
+            galleryGrid.appendChild(card);
+        });
+    }
+
+    // Функция открытия модального окна
+    function openModal(imageSrc, captionText) {
+        modal.style.display = 'flex';
+        modalImage.src = imageSrc;
+        modalCaption.innerText = captionText;
+        document.body.style.overflow = 'hidden'; // запрещаем скролл фона
+    }
+
+    // Закрытие модалки
+    function closeModalFunc() {
+        modal.style.display = 'none';
+        document.body.style.overflow = '';
+        modalImage.src = '';
+    }
+
+    // Обработчики для модалки
+    closeModalBtn.addEventListener('click', closeModalFunc);
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeModalFunc();
+        }
+    });
+
+    // Кнопка вверх с плавным скроллом
+    window.addEventListener('scroll', () => {
+        if (window.scrollY > 400) {
+            scrollTopBtn.classList.add('show');
+        } else {
+            scrollTopBtn.classList.remove('show');
+        }
+    });
+
+    scrollTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    // Навигация по якорям с плавным скроллом (для ссылок)
+    document.querySelectorAll('.nav-links a').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if (hash && hash.startsWith('#') && hash.length > 1) {
+                e.preventDefault();
+                const targetId = hash.substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            } else if (hash === '#') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+
+    // Логотип и хедер клик на логотип = наверх
+    const logo = document.querySelector('.logo');
+    if(logo) {
+        logo.style.cursor = 'pointer';
+        logo.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // Инициализация галереи
+    renderGallery();
+
+    // Добавляем эффект появления карточек с задержкой (лёгкая анимация при загрузке)
+    const cards = document.querySelectorAll('.gallery-card');
+    if (cards.length) {
+        cards.forEach((card, idx) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            setTimeout(() => {
+                card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+                card.style.opacity = '1';
+                card.style.transform = 'translateY(0)';
+            }, idx * 80);
+        });
+    }
+</script>
+</body>
+</html>
